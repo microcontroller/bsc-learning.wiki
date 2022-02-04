@@ -13,10 +13,16 @@ On watching the videos mentioned above, I immediately thought "Hey I could do th
 * Setting up a BSC development/testing environment
   + Set up a VM and/or docker images to run Python BSC scripts
   + Set up a VM and/or docker images to run a Ganache/Truffle/Remix/Metamask environment with [Damn Vulnerable DeFi](https://www.damnvulnerabledefi.xyz/)
-* Writing a BSC Analysis Script
+* Writing a BSC Analysis Script - this will be a kind of tips system, alerting me to potentially booming coins, but I'd to my own follow-on analysis and trading.
   + Find a list of tokens that are say <5 days old, and grab all the OHLC data for each token.
-  + Figure out which tokens look like this:
-TBD
-* Writing a Trading Script
+  + Do some kind of trend analysis, maybe calculate exponential moving averages or somesuch
+  + Figure out which tokens look like this and alert when they are found:
+![Common chart shape for new tokens](images/new-token-chart.png?raw=true "Common chart shape for new tokens")
+* Writing a Trading Script - the next level upgrade to the analysis script is obviously automated conditional trades.
+  + It should constantly monitor a given set of currencies, and for each currency obtain OHLC data and calculate a set of indicators
+  + It should allow for the user to specify and maintain a list of (`trigger_conditions`, `trade`) where the `trigger_conditions` might say something like "`EMA_2` just went higher than `EMA_1`
+  + It should be able to control a wallet, interact directly (or via bscscan) with the blockchain, and make trades if the right conditions are met
+  + A web frontend would be awesome
+  + I'm not going to trust the script to add its own trades, just to execute ones I enter, once the conditions are right
 * Writing Smart Contracts
 * Auditing Smart Contracts
