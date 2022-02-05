@@ -15,10 +15,10 @@ On watching the videos mentioned above, I immediately thought "Hey I could do th
   + Set up a VM and/or docker images to run a Ganache/Truffle/Remix/Metamask environment with [Damn Vulnerable DeFi](https://www.damnvulnerabledefi.xyz/)
 * Writing a BSC Analysis Script - this will be a kind of tips system, alerting me to potentially booming coins, but I'd to my own follow-on analysis and trading.
   + Find a list of tokens that are say <5 days old, and grab all the OHLC data for each token, as well as TVL on the associated LP token - there is a bscscan page (API?) to get LP token transfers over time.
-    = [The Bit Times: New BSC Coins](https://thebittimes.com/list-coins-BSC.html)
-    = [PooCoin New BSC Tokens](https://poocoin.app/ape)
+    * [The Bit Times: New BSC Coins](https://thebittimes.com/list-coins-BSC.html)
+    * [PooCoin New BSC Tokens](https://poocoin.app/ape)
   + How much due diligence can be automated here?
-    = [PooCoin Rugcheck for BSC Tokens](https://poocoin.app/rugcheck)
+    * [PooCoin Rugcheck for BSC Tokens](https://poocoin.app/rugcheck)
   + Do some kind of trend analysis, maybe calculate exponential moving averages or somesuch
   + Figure out which tokens look like this and alert when they are found:
 ![Common chart shape for new tokens](images/new-token-chart.png?raw=true "Common chart shape for new tokens")
