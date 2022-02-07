@@ -6,9 +6,13 @@ Hi there! Would you like to learn about how to use Binance Smart Chain with both
 Since BSC is a Layer 2 on top of Ethereum, much of the information I'm pulling from is to do with Ethereum but is still applicable. I recently watched the [Unchained 2021](https://www.youtube.com/playlist?list=PLsTlBQwiFsTFEG-cxe_FNcJFYv9nD1KmS)
 conference, which had a lot of useful info. A long talk from BHIS on [Getting Started in Blockchain Security and Smart Contract Auditing](https://www.youtube.com/watch?v=WchXkMlKj9w) was even more intriguing - skip to 30 minutes in for the main content by Beau Bullock, or follow his [quick start guide](https://start.blockchainhax.com/).
 
+## Recap of Yesterday
+
+I figured out how PancakeSwap determines the current exchange rate, and how to predict that for myself, and how the slippage works. Simple stuff, baby steps, to be sure...
+
 ## Topics To Cover Today
 
-I now have API keys to a few services. I'd like to use them to figure out how PancakeSwap determines the current exchange rate, and how to predict that for myself.
+I now have API keys to a few services: [BSCScan](https://bscscan.com) - the de facto place to get BSC data, [BitQuery GraphQL IDE](https://graphql.bitquery.io/ide), and [Cryptowat.ch](https://cryptowat.ch). I think I have a suitable query to find new tokens. Let's make it happen!
 
 ## Topics To Cover In General
 
