@@ -6,21 +6,31 @@ Hi there! Would you like to learn about how to use Binance Smart Chain with both
 Since BSC is a Layer 2 on top of Ethereum, much of the information I'm pulling from is to do with Ethereum but is still applicable. I recently watched the [Unchained 2021](https://www.youtube.com/playlist?list=PLsTlBQwiFsTFEG-cxe_FNcJFYv9nD1KmS)
 conference, which had a lot of useful info. A long talk from BHIS on [Getting Started in Blockchain Security and Smart Contract Auditing](https://www.youtube.com/watch?v=WchXkMlKj9w) was even more intriguing - skip to 30 minutes in for the main content by Beau Bullock, or follow his [quick start guide](https://start.blockchainhax.com/).
 
-## Recap of Yesterday
+## The Story So Far...
 
-I figured out how PancakeSwap determines the current exchange rate, and how to predict that for myself, and how the slippage works. Simple stuff, baby steps, to be sure...
+**2022-02-05:** I figured out how PancakeSwap determines the current exchange rate, and how to predict that for myself, and how the slippage works. Simple stuff, baby steps, to be sure...
 
-## Topics To Cover Today
+**2022-02-06:** I now have API keys to a few services: [BSCScan](https://bscscan.com) - the de facto place to get BSC data, [BitQuery GraphQL IDE](https://graphql.bitquery.io/ide), and [Cryptowat.ch](https://cryptowat.ch). I now have a suitable query to find new tokens, and to get OHLC data for those new tokens.
 
-I now have API keys to a few services: [BSCScan](https://bscscan.com) - the de facto place to get BSC data, [BitQuery GraphQL IDE](https://graphql.bitquery.io/ide), and [Cryptowat.ch](https://cryptowat.ch). I think I have a suitable query to find new tokens. Let's make it happen!
+## What Are The Next Steps?
+
+ * Apply filtering to new token results:
+   + Is there an LP token?
+   + Impose a minimum on the LP token TVL
+   + Impose a minimum number of transactions
+ * Switch to JupyterLab or Colab so I can easily show graphics
+ * Implement some analytics, particularly exponential moving average (maybe using pandas.ewm)
+ * Write function to calculate (and plot) all of the OHLC with EMAs and generate buy/sell tips
+ * Do historical analysis on older tokens and generate basic statistics, but also see how it fares
+ * Use some ML to evolve towards parameters (EMA decay, n_windows, etc) and some function on those that will correctly predict when to buy and sell new tokens
+ * When accuracy is good enough, profit.
 
 ## Topics To Cover In General
 
 On watching the videos mentioned above, I immediately thought "Hey I could do this!" With that inspiration in mind, I'm starting a video series about me actually trying to learn how, and translate my existing security skills into cryptocurrency-related and smart contract skills. As I learn, I'll be posting the results to this repository and its wiki. Specific topics will include:
 
-* Setting up a BSC development/testing environment
-  + Set up a VM and/or docker images to run Python BSC scripts
-  + Set up a VM and/or docker images to run a Ganache/Truffle/Remix/Metamask environment with [Damn Vulnerable DeFi](https://www.damnvulnerabledefi.xyz/)
+### Scripted Analysis and Trading
+
 * Writing a BSC Analysis Script - this will be a kind of tips system, alerting me to potentially booming coins, but I'd to my own follow-on analysis and trading.
   + Find a list of tokens that are say <5 days old, and grab all the OHLC data for each token, as well as TVL on the associated LP token - there is a bscscan page (API?) to get LP token transfers over time.
     * [The Bit Times: New BSC Coins](https://thebittimes.com/list-coins-BSC.html)
@@ -36,5 +46,11 @@ On watching the videos mentioned above, I immediately thought "Hey I could do th
   + It should be able to control a wallet, interact directly (or via bscscan) with the blockchain, and make trades if the right conditions are met
   + A web frontend would be awesome
   + I'm not going to trust the script to add its own trades, just to execute ones I enter, once the conditions are right
+
+### Smart Contracts
+
+* Setting up a BSC development/testing environment
+  + Set up a VM and/or docker images to run Python BSC scripts
+  + Set up a VM and/or docker images to run a Ganache/Truffle/Remix/Metamask environment with [Damn Vulnerable DeFi](https://www.damnvulnerabledefi.xyz/)
 * Writing Smart Contracts
 * Auditing Smart Contracts
