@@ -12,10 +12,12 @@ conference, which had a lot of useful info. A long talk from BHIS on [Getting St
 
 **2022-02-06:** I now have API keys to a few services: [BSCScan](https://bscscan.com) - the de facto place to get BSC data, [BitQuery GraphQL IDE](https://graphql.bitquery.io/ide), and [Cryptowat.ch](https://cryptowat.ch). I now have a suitable query to find new tokens, and to get OHLC data for those new tokens.
 
+**2022-02-07:** Found [BSC Token Sniper](https://github.com/BlockchainTokenSniper/BSCTokenSniper) and in particular [v1.2 in an old commit](https://github.com/BlockchainTokenSniper/BSCTokenSniper/tree/b2c0557b3e5b76bc9c3242472b54c8ee6280fd89/BSCTokenSniper%20v1.2) which was released as source. Reviewed code - it listens for tokens that have been recently created and for which liquidity has just been added. It does a mini audit and then buys that token. You can sell again when the value goes up. Later versions can also auto-sell but are closed source. Will try and report results.
+
 ## What Are The Next Steps?
 
  * Apply filtering to new token results:
-   + Is there an LP token?
+   + Is there an LP token? (Looks like the BSC token sniper shows how to do this)
    + Impose a minimum on the LP token TVL
    + Impose a minimum number of transactions
  * Switch to JupyterLab or Colab so I can easily show graphics
