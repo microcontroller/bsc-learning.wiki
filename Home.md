@@ -14,8 +14,11 @@ conference, which had a lot of useful info. A long talk from BHIS on [Getting St
 
 **2022-02-07:** Found [BSC Token Sniper](https://github.com/BlockchainTokenSniper/BSCTokenSniper) and in particular [v1.2 in an old commit](https://github.com/BlockchainTokenSniper/BSCTokenSniper/tree/b2c0557b3e5b76bc9c3242472b54c8ee6280fd89/BSCTokenSniper%20v1.2) which was released as source. Reviewed code - it listens for tokens that have been recently created and for which liquidity has just been added. It does a mini audit and then buys that token. You can sell again when the value goes up. Later versions can also auto-sell but are closed source. Will try and report results.
 
+**2022-02-09** BSC Token Sniper was disappointing - over a thousand tokens, none of which passed muster. Found a whole slew of additional bots, will look over code and try some of them out to see if they're any good. Found EMA calculation - take any timeseries in pandas, calculate `ts.ewm(span= n_periods, adjust= False)` to get the corresponding EMA timeseries.
+
 ## What Are The Next Steps?
 
+ * Get a bunch of OHLC candles, calculate various EMAs and plot them, marking changepoints/crossings.
  * Apply filtering to new token results:
    + Is there an LP token? (Looks like the BSC token sniper shows how to do this)
    + Impose a minimum on the LP token TVL
