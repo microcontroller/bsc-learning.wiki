@@ -16,6 +16,8 @@ conference, which had a lot of useful info. A long talk from BHIS on [Getting St
 
 **2022-02-09** BSC Token Sniper was disappointing - over a thousand tokens, none of which passed muster. Found a whole slew of additional [[Trading Bots|trading bots]], will look over code and try some of them out to see if they're any good. Found EMA calculation - take any timeseries in pandas, calculate `ts.ewm(span= n_periods, adjust= False)` to get the corresponding EMA timeseries.
 
+**2022-02-10** Started writing JupyterLab notebook to work through the problem of playing the PCS prediction game.
+
 ## What Are The Next Steps?
 
  * Get a bunch of OHLC candles, calculate various EMAs and plot them, marking changepoints/crossings.
