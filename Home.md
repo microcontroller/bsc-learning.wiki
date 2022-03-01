@@ -6,21 +6,15 @@ Hi there! Would you like to learn about how to use Binance Smart Chain with both
 Since BSC is a Layer 2 on top of Ethereum, much of the information I'm pulling from is to do with Ethereum but is still applicable. I recently watched the [Unchained 2021](https://www.youtube.com/playlist?list=PLsTlBQwiFsTFEG-cxe_FNcJFYv9nD1KmS)
 conference, which had a lot of useful info. A long talk from BHIS on [Getting Started in Blockchain Security and Smart Contract Auditing](https://www.youtube.com/watch?v=WchXkMlKj9w) was even more intriguing - skip to 30 minutes in for the main content by Beau Bullock, or follow his [quick start guide](https://start.blockchainhax.com/).
 
-## The Story So Far...
+## What Is The Next Big Thing?
 
-**2022-02-05:** I figured out how PancakeSwap determines the current exchange rate, and how to predict that for myself, and how the slippage works. Simple stuff, baby steps, to be sure...
-
-**2022-02-06:** I now have API keys to a few services: [BSCScan](https://bscscan.com) - the de facto place to get BSC data, [BitQuery GraphQL IDE](https://graphql.bitquery.io/ide), and [Cryptowat.ch](https://cryptowat.ch). I now have a suitable query to find new tokens, and to get OHLC data for those new tokens.
-
-**2022-02-07:** Found [BSC Token Sniper](https://github.com/BlockchainTokenSniper/BSCTokenSniper) and in particular [v1.2 in an old commit](https://github.com/BlockchainTokenSniper/BSCTokenSniper/tree/b2c0557b3e5b76bc9c3242472b54c8ee6280fd89/BSCTokenSniper%20v1.2) which was released as source. Reviewed code - it listens for tokens that have been recently created and for which liquidity has just been added. It does a mini audit and then buys that token. You can sell again when the value goes up. Later versions can also auto-sell but are closed source. Will try and report results.
-
-**2022-02-09** BSC Token Sniper was disappointing - over a thousand tokens, none of which passed muster. Found a whole slew of additional [[Trading Bots|trading bots]], will look over code and try some of them out to see if they're any good. Found EMA calculation - take any timeseries in pandas, calculate `ts.ewm(span= n_periods, adjust= False)` to get the corresponding EMA timeseries.
-
-**2022-02-10** Started writing JupyterLab notebook to work through the problem of playing the PCS prediction game.
+I've learned to interact with the blockchain APIs a little, so I can get OHLC data and track new tokens. What I'd like to do now is characterize the OHLC data with expectation maximization. I have a generative approach to making random walk OHLC data but the probabilities are too complex to actually model. So what I'll do is just capture OHLC data and characterize different periods and see what the distribution looks like. Then I'll see if the EM algorithm will let me fit to that model.
 
 ## What Are The Next Steps?
 
- * Get a bunch of OHLC candles, calculate various EMAs and plot them, marking changepoints/crossings.
+ * Identify some OHLC date ranges for the 'moon', 'stable', and 'crash' model, and plot distributions.
+ * Fix the problem with the lows in OHLC data being zero
+ * Somehow integrate marking of crossing points in the mplfinance OHLC plot.
  * Apply filtering to new token results:
    + Is there an LP token? (Looks like the BSC token sniper shows how to do this)
    + Impose a minimum on the LP token TVL
@@ -31,6 +25,21 @@ conference, which had a lot of useful info. A long talk from BHIS on [Getting St
  * Do historical analysis on older tokens and generate basic statistics, but also see how it fares
  * Use some ML to evolve towards parameters (EMA decay, n_windows, etc) and some function on those that will correctly predict when to buy and sell new tokens
  * When accuracy is good enough, profit.
+
+## The Story So Far...
+
+**2022-02-05:** I figured out how PancakeSwap determines the current exchange rate, and how to predict that for myself, and how the slippage works. Simple stuff, baby steps, to be sure...
+
+**2022-02-06:** I now have API keys to a few services: [BSCScan](https://bscscan.com) - the de facto place to get BSC data, [BitQuery GraphQL IDE](https://graphql.bitquery.io/ide), and [Cryptowat.ch](https://cryptowat.ch). I now have a suitable query to find new tokens, and to get OHLC data for those new tokens.
+
+**2022-02-07:** Found [BSC Token Sniper](https://github.com/BlockchainTokenSniper/BSCTokenSniper) and in particular [v1.2 in an old commit](https://github.com/BlockchainTokenSniper/BSCTokenSniper/tree/b2c0557b3e5b76bc9c3242472b54c8ee6280fd89/BSCTokenSniper%20v1.2) which was released as source. Reviewed code - it listens for tokens that have been recently created and for which liquidity has just been added. It does a mini audit and then buys that token. You can sell again when the value goes up. Later versions can also auto-sell but are closed source. Will try and report results.
+
+**2022-02-09:** BSC Token Sniper was disappointing - over a thousand tokens, none of which passed muster. Found a whole slew of additional [[Trading Bots|trading bots]], will look over code and try some of them out to see if they're any good. Found EMA calculation - take any timeseries in pandas, calculate `ts.ewm(span= n_periods, adjust= False)` to get the corresponding EMA timeseries.
+
+**2022-02-10:** Started writing JupyterLab notebook to work through the problem of playing the PCS prediction game.
+
+**2022-02-22:** I wrote some code to generate random walk OHLC data generated by different statistical models. I intend to use expectation maximization to recreate those models from the OHLC data and then apply the same technique to real-world OHLC data. All I can calculate right now is P(#trades >= #observed_trades), which successfully distinguishes between models if they have a strong enough separation in the λ parameter. I want to multiply that by P(#observed-trades random walk leads to observed OHLC slice) and then eventually by P(given model leads to observed ema crossings) but I have no idea how to calculate that one! Once I have the probability calculations in hand I should be able to just run the EM iteration for a while and converge to the right model.
+
 
 ## Topics To Cover In General
 
