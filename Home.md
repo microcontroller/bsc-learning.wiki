@@ -6,6 +6,13 @@ Hi there! Would you like to learn about how to use Binance Smart Chain with both
 Since BSC is a Layer 2 on top of Ethereum, much of the information I'm pulling from is to do with Ethereum but is still applicable. I recently watched the [Unchained 2021](https://www.youtube.com/playlist?list=PLsTlBQwiFsTFEG-cxe_FNcJFYv9nD1KmS)
 conference, which had a lot of useful info. A long talk from BHIS on [Getting Started in Blockchain Security and Smart Contract Auditing](https://www.youtube.com/watch?v=WchXkMlKj9w) was even more intriguing - skip to 30 minutes in for the main content by Beau Bullock, or follow his [quick start guide](https://start.blockchainhax.com/).
 
+## Reboot Time!
+Okay, so I haven't been active on the wiki or streaming for a while, but I have been doing stuff in the background. For a start, I gave up trying to wrangle docker in Windows on WSL2, so I'm developing in Linux and I also now have a K3os Kubernetes cluster of 4 little Wyse 3040 boxes. So I'm building a whole crypto software suite to do just what I want.
+
+For data storage, I have a SAN exposing NFS shares, and the [NFS subdir provisioner](https://github.com/kubernetes-sigs/nfs-subdir-external-provisioner/).  Just getting that all set up to the point where the networking and filesystems all worked was quite the effort. Once that was done, I added a claim for a [mongo database](https://mongodb.com) and added a pod to run it, so I have the database stored on the fileserver but running on one of the 3040s. I've also been working on a minimal shell+python container based on MiniForge3, and on top of that I built a worker node. This node uses the schedule library to run whatever tasks you want to schedule - right now it just looks in the DB for a list of tokens, and then pulls OHLC data in 4-hour intervals for each of those tokens and stuffs that in the database.
+
+I'll post a stream showing off the new data collection, and I'll be adding new capabilities soon. This is starting to get exciting again!
+
 ## What Is The Next Big Thing?
 
 I've learned to interact with the blockchain APIs a little, so I can get OHLC data and track new tokens. What I'd like to do now is characterize the OHLC data with expectation maximization. I have a generative approach to making random walk OHLC data but the probabilities are too complex to actually model. So what I'll do is just capture OHLC data and characterize different periods and see what the distribution looks like. Then I'll see if the EM algorithm will let me fit to that model.
